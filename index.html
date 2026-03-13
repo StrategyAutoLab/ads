@@ -34,6 +34,13 @@
                 window.chrome.webview.postMessage(linkUrl);
             }
         };
+
+        // 영상이 끝나면 C#으로 'next'라는 메시지를 보냄
+        videoElement.onended = function() {
+            if (window.chrome && window.chrome.webview) {
+                window.chrome.webview.postMessage("next_ad");
+            }
+        };
     </script>
 </body>
 </html>
