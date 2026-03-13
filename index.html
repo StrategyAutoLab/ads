@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>GitHub 광고 플레이어</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: black; }
+        /* 영상을 화면에 꽉 채우려면 object-fit: cover; 여백을 보려면 contain; */
+        video { width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <video id="adVideo" autoplay muted playsinline loop></video>
+
+    <script>
+        const videoElement = document.getElementById('adVideo');
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        // C#에서 넘겨줄 파라미터 받기
+        const videoUrl = urlParams.get('video');
+        const linkUrl = urlParams.get('link');
+
+        // 영상 주소가 있으면 재생 시작
+        if (videoUrl) {
+            videoElement.src = videoUrl;
+            videoElement.play().catch(e => console.log("자동 재생 대기 중..."));
+        }
+
+        // 영상을 클릭했을 때 C#으로 링크 주소만 전송
+        videoElement.onclick = function() {
+            if (linkUrl && window.chrome && window.chrome.webview) {
+                // C# WebView2_WebMessageReceived 이벤트로 링크를 보냄
+                window.chrome.webview.postMessage(linkUrl);
+            }
+        };
+    </script>
+</body>
+</html>
