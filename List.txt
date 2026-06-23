@@ -1,3 +1,1 @@
-A.mp4|https://youtu.be/c-fa5Jpo7cQ?si=3pspxS7i7GECNZcC
-B.mp4|https://youtu.be/c-fa5Jpo7cQ?si=3pspxS7i7GECNZcC
-C.mp4|https://youtu.be/c-fa5Jpo7cQ?si=3pspxS7i7GECNZcC
+default.mp4|https://youtu.be/c-fa5Jpo7cQ?si=3pspxS7i7GECNZcC
